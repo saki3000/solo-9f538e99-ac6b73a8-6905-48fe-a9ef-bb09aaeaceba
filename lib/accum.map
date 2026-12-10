@@ -1,0 +1,6 @@
+{
+  global:
+    accum_op;
+  local:
+    *;
+};

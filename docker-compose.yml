@@ -1,0 +1,23 @@
+services:
+  replay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: thread-replay:latest
+    container_name: thread-replay
+    ports:
+      - "8080:8080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 64m
+    memswap_limit: 64m
+    pids_limit: 128
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/bin/sh", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /healthz HTTP/1.0\\r\\n\\r\\n' >&3"]
+      interval: 10s
+      timeout: 2s
+      retries: 5

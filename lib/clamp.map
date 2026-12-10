@@ -1,0 +1,6 @@
+{
+  global:
+    clamp_op;
+  local:
+    *;
+};
